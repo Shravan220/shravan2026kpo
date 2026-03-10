@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KPO Report 2025–26 · WTC Shamshabad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET & TOKENS ─────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+
+:root{
+  --bg:#07080C;
+  --bg1:#0E1018;
+  --bg2:#141720;
+  --bg3:#1B1F2B;
+  --line:rgba(255,255,255,.07);
+  --teal:#0BFFD4;
+  --teal-dim:rgba(11,255,212,.15);
+  --teal-glow:rgba(11,255,212,.4);
+  --amber:#FFB347;
+  --rose:#FF5E7D;
+  --sky:#5EB8FF;
+  --lime:#BAFF5E;
+  --white:#F0F2F7;
+  --muted:#d4d4d4;
+  /*--muted:#5A6275;*/
+  --soft:#8C93A8;
+  --font-display:'Fraunces',serif;
+  --font-body:'Plus Jakarta Sans',sans-serif;
+  --font-mono:'Space Mono',monospace;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--white);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ─── CURSOR ─────────────────────────────────────────── */
+.cursor-dot{position:fixed;width:6px;height:6px;border-radius:50%;background:var(--teal);pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:transform .08s;mix-blend-mode:screen}
+.cursor-ring{position:fixed;width:28px;height:28px;border-radius:50%;border:1px solid rgba(11,255,212,.5);pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:transform .15s var(--ease),width .2s,height .2s}
+body:has(a:hover) .cursor-ring,body:has(button:hover) .cursor-ring{width:44px;height:44px;border-color:var(--teal)}
+
+/* ─── SCROLLBAR ──────────────────────────────────────── */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--teal);border-radius:2px}
+
+/* ─── NAV ────────────────────────────────────────────── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:64px;display:flex;align-items:center;
+  padding:0 2.5rem;
+  background:rgba(7,8,12,.88);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line);
+  transition:background .3s;
+}
+.nav-logo{
+  font-family:var(--font-display);
+  font-weight:700;font-size:1.15rem;
+  color:var(--white);text-decoration:none;
+  display:flex;align-items:center;gap:.6rem;
+  flex-shrink:0;
+}
+.nav-logo span{color:var(--teal)}
+.nav-links{
+  display:flex;gap:.2rem;
+  list-style:none;margin-left:auto;
+}
+.nav-links a{
+  font-family:var(--font-mono);font-size:.6rem;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;
+  padding:.45rem .9rem;border-radius:4px;
+  transition:color .2s,background .2s;
+  white-space:nowrap;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--teal);background:var(--teal-dim)}
+.nav-cta{
+  margin-left:1.5rem;
+  font-family:var(--font-mono);font-size:.58rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  background:var(--teal);color:var(--bg);
+  border:none;padding:.5rem 1.2rem;border-radius:4px;
+  cursor:none;font-weight:700;
+  transition:transform .2s,box-shadow .2s;
+  white-space:nowrap;
+}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 24px var(--teal-glow)}
+.nav-burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:none;padding:.5rem}
+.nav-burger span{display:block;width:22px;height:1.5px;background:var(--white);border-radius:2px;transition:all .3s}
+
+/* ─── HERO ───────────────────────────────────────────── */
+#hero{
+  min-height:100vh;display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:120px 2.5rem 4rem;
+  position:relative;overflow:hidden;
+  max-width:1400px;margin:0 auto;
+}
+#hero-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.6}
+.hero-left{position:relative;z-index:2}
+.hero-eyebrow{
+  font-family:var(--font-mono);font-size:.62rem;
+  letter-spacing:.25em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:1.8rem;
+  display:flex;align-items:center;gap:.8rem;
+  opacity:0;animation:fadeUp .8s .2s var(--ease) forwards;
+}
+.hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--teal)}
+.hero-h1{
+  font-family:var(--font-display);
+  font-weight:900;font-size:clamp(3.5rem,6.5vw,6.5rem);
+  line-height:.92;letter-spacing:-.03em;
+  color:var(--white);
+  opacity:0;animation:fadeUp .8s .35s var(--ease) forwards;
+}
+.hero-h1 em{font-style:italic;color:var(--teal);display:block}
+.hero-desc{
+  font-size:1rem;line-height:1.8;color:var(--soft);
+  margin-top:1.8rem;max-width:480px;
+  opacity:0;animation:fadeUp .8s .5s var(--ease) forwards;
+}
+.hero-actions{
+  display:flex;gap:1rem;margin-top:2.5rem;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .8s .65s var(--ease) forwards;
+}
+.btn-primary{
+  font-family:var(--font-mono);font-size:.62rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  background:var(--teal);color:var(--bg);
+  border:none;padding:.75rem 1.8rem;border-radius:4px;
+  cursor:none;font-weight:700;
+  transition:transform .2s,box-shadow .2s;
+  text-decoration:none;display:inline-flex;align-items:center;gap:.6rem;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px var(--teal-glow)}
+.btn-ghost{
+  font-family:var(--font-mono);font-size:.62rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  background:transparent;color:var(--white);
+  border:1px solid var(--line);padding:.75rem 1.8rem;border-radius:4px;
+  cursor:none;
+  transition:border-color .2s,color .2s,background .2s;
+  text-decoration:none;display:inline-flex;align-items:center;gap:.6rem;
+}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-dim)}
+.hero-right{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;gap:1rem;
+  padding-left:4rem;
+  opacity:0;animation:fadeUp .8s .5s var(--ease) forwards;
+}
+.hero-kpi{
+  background:var(--bg2);border:1px solid var(--line);
+  border-radius:12px;padding:1.5rem 2rem;
+  display:flex;align-items:center;gap:1.5rem;
+  transition:border-color .3s,transform .3s;
+}
+.hero-kpi:hover{border-color:var(--teal);transform:translateX(4px)}
+.hero-kpi-num{
+  font-family:var(--font-display);font-weight:900;
+  font-size:2.8rem;line-height:1;
+  white-space:nowrap;
+}
+.hero-kpi-info{flex:1}
+.hero-kpi-label{font-size:.78rem;font-weight:600;color:var(--white);display:block}
+.hero-kpi-sub{font-family:var(--font-mono);font-size:.55rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:.25rem;display:block}
+.hero-scroll{
+  position:absolute;bottom:2.5rem;left:50%;
+  transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.6rem;
+  z-index:2;opacity:0;animation:fadeIn .8s 1.2s forwards;
+}
+.hero-scroll span{font-family:var(--font-mono);font-size:.48rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,var(--teal),transparent);animation:scrollPulse 2s ease-in-out infinite}
+
+/* ─── SECTION WRAPPER ────────────────────────────────── */
+.section-wrap{max-width:1300px;margin:0 auto;padding:7rem 2.5rem}
+.full-bleed{max-width:100%;padding:6rem 0}
+.full-bleed .section-wrap{padding:0 2.5rem}
+.section-header{margin-bottom:4rem}
+.section-tag{
+  font-family:var(--font-mono);font-size:.58rem;
+  letter-spacing:.25em;text-transform:uppercase;
+  color:var(--teal);display:inline-flex;align-items:center;gap:.7rem;
+  margin-bottom:.8rem;
+}
+.section-tag::before{content:'';width:20px;height:1px;background:var(--teal)}
+.section-h{
+  font-family:var(--font-display);font-weight:900;
+  font-size:clamp(2rem,4vw,3.5rem);
+  line-height:1.05;letter-spacing:-.025em;color:var(--white);
+}
+.section-h em{font-style:italic;color:var(--teal)}
+.section-p{
+  font-size:.95rem;line-height:1.85;
+  color:var(--soft);max-width:620px;margin-top:1rem;
+}
+
+/* ─── DIVIDER ────────────────────────────────────────── */
+.divider{border:none;height:1px;background:var(--line);margin:0}
+
+/* ─── OVERVIEW ───────────────────────────────────────── */
+.overview-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  margin-top:3rem;
+}
+.ov-card{
+  background:var(--bg1);padding:2rem 1.8rem;
+  position:relative;overflow:hidden;
+  transition:background .3s;
+}
+.ov-card::after{
+  content:'';position:absolute;top:0;left:0;
+  width:0;height:2px;background:var(--teal);
+  transition:width .4s var(--ease);
+}
+.ov-card:hover{background:var(--bg2)}
+.ov-card:hover::after{width:100%}
+.ov-num{
+  font-family:var(--font-display);font-weight:900;
+  font-size:2.2rem;color:var(--teal);line-height:1;
+  margin-bottom:.6rem;display:block;
+}
+.ov-title{font-size:.85rem;font-weight:700;color:var(--white);margin-bottom:.4rem}
+.ov-desc{font-family:var(--font-mono);font-size:.6rem;color:var(--muted);line-height:1.7}
+
+/* ─── INFOGRAPHIC: CIRCULAR PROGRESS RINGS ──────────── */
+.rings-section{background:var(--bg1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rings-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:3rem}
+.ring-card{display:flex;flex-direction:column;align-items:center;gap:1.2rem}
+.ring-svg-wrap{position:relative;width:140px;height:140px;flex-shrink:0}
+.ring-svg-wrap svg{transform:rotate(-90deg)}
+.ring-center{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  pointer-events:none;
+}
+.ring-center-num{font-family:var(--font-display);font-weight:900;font-size:1.5rem;color:var(--white);line-height:1}
+.ring-center-unit{font-family:var(--font-mono);font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.15rem}
+.ring-label{font-size:.78rem;font-weight:600;color:var(--white);text-align:center}
+.ring-sub{font-family:var(--font-mono);font-size:.55rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:center}
+
+/* ─── INFOGRAPHIC: CONTENT PRODUCTION ───────────────── */
+.prod-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start;margin-top:3rem}
+.prod-big-stat{
+  background:var(--bg2);border:1px solid var(--line);
+  border-radius:16px;padding:3rem;
+  position:relative;overflow:hidden;
+}
+.prod-big-stat::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,var(--teal-dim) 0%,transparent 70%);
+}
+.prod-big-num{
+  font-family:var(--font-display);font-weight:900;
+  font-size:6rem;line-height:1;color:var(--teal);
+  letter-spacing:-.04em;display:block;
+}
+.prod-big-label{font-size:.8rem;font-weight:600;color:var(--white);margin-top:.5rem;display:block}
+.prod-big-desc{font-size:.85rem;line-height:1.7;color:var(--soft);margin-top:1rem}
+.prod-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+.prod-tag{
+  font-family:var(--font-mono);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.35rem .8rem;border-radius:50px;border:1px solid var(--line);color:var(--soft);
+  transition:border-color .2s,color .2s;
+}
+.prod-tag:hover{border-color:var(--teal);color:var(--teal)}
+.prod-bars{display:flex;flex-direction:column;gap:1.2rem}
+.bar-row{cursor:default}
+.bar-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.45rem}
+.bar-name{font-size:.78rem;font-weight:600;color:var(--white)}
+.bar-val{font-family:var(--font-display);font-weight:900;font-size:1.1rem;color:var(--teal)}
+.bar-track{height:6px;background:var(--bg3);border-radius:50px;overflow:hidden}
+.bar-fill{height:100%;border-radius:50px;width:0;transition:width 1.4s var(--ease)}
+.bar-row:hover .bar-fill{filter:brightness(1.2)}
+
+/* ─── INFOGRAPHIC: STACKED AREA + VIDEO ─────────────── */
+.video-section-bg{background:var(--bg1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.video-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:5rem;align-items:center}
+#area-canvas{width:100%;height:260px;border-radius:8px;background:var(--bg2);border:1px solid var(--line)}
+.video-cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.vc{
+  background:var(--bg2);border:1px solid var(--line);
+  border-radius:10px;padding:1.5rem 1.2rem;
+  transition:border-color .3s,transform .3s;position:relative;overflow:hidden;
+}
+.vc::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--teal-dim),transparent);opacity:0;transition:opacity .3s}
+.vc:hover{border-color:var(--teal);transform:translateY(-3px)}
+.vc:hover::before{opacity:1}
+.vc-num{font-family:var(--font-display);font-weight:900;font-size:2.4rem;color:var(--teal);line-height:1;display:block}
+.vc-title{font-size:.75rem;font-weight:700;color:var(--white);margin-top:.4rem;display:block}
+.vc-sub{font-family:var(--font-mono);font-size:.52rem;color:var(--muted);margin-top:.2rem;display:block;line-height:1.5}
+
+/* ─── INFOGRAPHIC: BRANDING PERIODIC TABLE ───────────── */
+.periodic-grid{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:8px;margin-top:3rem;
+}
+.el{
+  aspect-ratio:1;background:var(--bg2);border:1px solid var(--line);
+  border-radius:8px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px;
+  transition:background .25s,border-color .25s,transform .25s;
+  cursor:default;padding:.5rem;
+}
+.el:hover{transform:scale(1.06);border-color:var(--teal);background:var(--bg3)}
+.el-num{font-family:var(--font-mono);font-size:.42rem;color:var(--muted);align-self:flex-start;margin-left:.1rem}
+.el-val{font-family:var(--font-display);font-weight:900;font-size:1.5rem;color:var(--teal);line-height:1}
+.el-sym{font-family:var(--font-mono);font-size:.48rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-top:.1rem;text-align:center;line-height:1.4}
+
+/* ─── INFOGRAPHIC: PUBLICATIONS TIMELINE ────────────── */
+.pubs-layout{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3rem}
+.timeline{display:flex;flex-direction:column;gap:0}
+.tl-item{
+  display:grid;grid-template-columns:60px 1fr;gap:1.2rem;
+  padding:1.2rem 0;border-bottom:1px solid var(--line);
+  transition:background .2s;align-items:center;
+}
+.tl-item:first-child{padding-top:0}
+.tl-item:last-child{border-bottom:none}
+.tl-item:hover .tl-count{color:var(--white)}
+.tl-count{
+  font-family:var(--font-display);font-weight:900;
+  font-size:2rem;color:var(--teal);line-height:1;text-align:right;
+}
+.tl-info h4{font-size:.82rem;font-weight:700;color:var(--white);margin-bottom:.2rem}
+.tl-info p{font-family:var(--font-mono);font-size:.55rem;color:var(--muted);line-height:1.5}
+.campaigns-list{display:flex;flex-direction:column;gap:.7rem}
+.camp{
+  background:var(--bg2);border:1px solid var(--line);
+  border-radius:8px;padding:1rem 1.2rem;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:border-color .25s,background .25s;
+}
+.camp:hover{border-color:var(--teal);background:var(--bg3)}
+.camp-name{font-size:.8rem;font-weight:600;color:var(--white)}
+.camp-num{
+  font-family:var(--font-display);font-weight:900;
+  font-size:1.4rem;color:var(--teal);flex-shrink:0;margin-left:1rem;
+}
+
+/* ─── INFOGRAPHIC: EVENTS ────────────────────────────── */
+.events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.ev{
+  background:var(--bg1);border:1px solid var(--line);
+  border-radius:12px;padding:2rem;
+  transition:border-color .3s,transform .3s;
+  position:relative;overflow:hidden;
+}
+.ev::after{
+  content:'';position:absolute;bottom:0;left:0;
+  width:0;height:2px;
+  transition:width .4s var(--ease);
+}
+.ev:hover{border-color:var(--teal);transform:translateY(-4px)}
+.ev:hover::after{width:100%}
+.ev-badge{
+  font-family:var(--font-mono);font-size:.5rem;
+  letter-spacing:.18em;text-transform:uppercase;
+  display:inline-block;padding:.3rem .75rem;
+  border-radius:50px;margin-bottom:1rem;
+  border:1px solid;
+}
+.ev h3{font-size:.92rem;font-weight:700;color:var(--white);margin-bottom:1rem;line-height:1.4}
+.ev ul{list-style:none}
+.ev li{
+  font-family:var(--font-mono);font-size:.58rem;
+  color:var(--muted);padding:.4rem 0;
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:flex-start;gap:.6rem;line-height:1.5;
+}
+.ev li::before{content:'→';flex-shrink:0;margin-top:0}
+.ev li:last-child{border-bottom:none}
+
+/* ─── INFOGRAPHIC: ANALYTICS RADAR ──────────────────── */
+.analytics-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+#radar-canvas{width:100%;max-width:420px;height:420px}
+.analytics-stats{display:flex;flex-direction:column;gap:1.4rem}
+.astat{
+  display:grid;grid-template-columns:1fr auto;
+  gap:1rem;align-items:center;
+  padding:1rem 0;border-bottom:1px solid var(--line);
+}
+.astat:last-child{border-bottom:none}
+.astat-info{flex:1}
+.astat-label{font-size:.82rem;font-weight:600;color:var(--white);display:block}
+.astat-sub{font-family:var(--font-mono);font-size:.52rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:block;margin-top:.2rem}
+.astat-track{margin-top:.6rem;height:4px;background:var(--bg3);border-radius:50px;overflow:hidden}
+.astat-fill{height:100%;border-radius:50px;width:0;transition:width 1.6s var(--ease)}
+.astat-num{
+  font-family:var(--font-display);font-weight:900;
+  font-size:1.6rem;color:var(--teal);
+  white-space:nowrap;
+}
+
+/* ─── INFOGRAPHIC: GROWTH ────────────────────────────── */
+.growth-section-bg{background:var(--bg1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.growth-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.growth-quote{
+  background:var(--bg2);border:1px solid var(--line);
+  border-radius:16px;padding:2.5rem;
+  border-left:3px solid var(--teal);margin-bottom:2rem;
+}
+.growth-quote p{
+  font-family:var(--font-display);font-style:italic;
+  font-size:1.1rem;line-height:1.75;color:var(--white);
+}
+.cap-pills{display:flex;flex-wrap:wrap;gap:.6rem}
+.cap-pill{
+  font-family:var(--font-mono);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.45rem 1rem;border-radius:50px;
+  border:1px solid var(--teal);color:var(--teal);
+  background:var(--teal-dim);
+  transition:background .2s,color .2s;cursor:default;
+}
+.cap-pill:hover{background:var(--teal);color:var(--bg)}
+.contrib-list{list-style:none}
+.contrib-list li{
+  font-size:.88rem;color:var(--soft);
+  padding:.85rem 0;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:1rem;line-height:1.5;
+  transition:color .2s;
+}
+.contrib-list li:hover{color:var(--white)}
+.contrib-list li:last-child{border-bottom:none}
+.contrib-list li::before{
+  content:'';width:6px;height:6px;
+  border-radius:50%;background:var(--teal);
+  flex-shrink:0;opacity:.7;
+}
+
+/* ─── FINALE ─────────────────────────────────────────── */
+#finale{
+  min-height:80vh;display:flex;
+  align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  border-top:1px solid var(--line);
+}
+#finale-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.finale-content{position:relative;z-index:2;text-align:center;padding:4rem 2rem}
+.finale-pre{
+  font-family:var(--font-mono);font-size:.6rem;
+  letter-spacing:.3em;text-transform:uppercase;
+  color:var(--teal);display:block;margin-bottom:1.5rem;
+}
+.finale-num{
+  font-family:var(--font-display);font-weight:900;
+  font-size:clamp(6rem,18vw,16rem);line-height:.85;
+  letter-spacing:-.05em;
+  background:linear-gradient(135deg,var(--white) 30%,var(--teal) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  display:block;
+}
+.finale-sub{
+  font-family:var(--font-mono);font-size:.7rem;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--muted);margin-top:1rem;display:block;
+}
+.finale-quote{
+  font-family:var(--font-display);font-style:italic;
+  font-size:1.1rem;color:var(--soft);
+  max-width:560px;margin:2.5rem auto 0;line-height:1.8;
+}
+.finale-tags{
+  display:flex;gap:1rem;justify-content:center;
+  flex-wrap:wrap;margin-top:2.5rem;
+}
+.finale-tag{
+  font-family:var(--font-mono);font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);border:1px solid var(--line);
+  padding:.4rem .9rem;border-radius:50px;
+}
+
+/* ─── FOOTER ─────────────────────────────────────────── */
+footer{
+  padding:2.5rem;text-align:center;
+  border-top:1px solid var(--line);
+}
+.footer-inner{max-width:1300px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-logo{font-family:var(--font-display);font-weight:700;font-size:1rem;color:var(--white)}
+.footer-logo span{color:var(--teal)}
+.footer-text{font-family:var(--font-mono);font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* ─── BACK TO TOP ────────────────────────────────────── */
+#btt{
+  position:fixed;bottom:2rem;right:2rem;z-index:500;
+  width:44px;height:44px;border-radius:50%;
+  background:var(--teal);border:none;cursor:none;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transform:translateY(10px);
+  transition:opacity .3s,transform .3s;
+  box-shadow:0 4px 20px var(--teal-glow);
+}
+#btt.show{opacity:1;transform:none}
+#btt svg{width:16px;height:16px;stroke:var(--bg);stroke-width:2.5;fill:none}
+
+/* ─── REVEAL ─────────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.reveal.visible{opacity:1;transform:none}
+.reveal-left{opacity:0;transform:translateX(-28px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.reveal-left.visible{opacity:1;transform:none}
+.reveal-right{opacity:0;transform:translateX(28px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.reveal-right.visible{opacity:1;transform:none}
+
+/* ─── MOBILE NAV ─────────────────────────────────────── */
+.mobile-menu{
+  position:fixed;top:64px;left:0;right:0;z-index:999;
+  background:rgba(7,8,12,.98);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--line);
+  padding:1.5rem;display:none;flex-direction:column;gap:.5rem;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  font-family:var(--font-mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;padding:.75rem 1rem;border-radius:6px;
+  transition:color .2s,background .2s;
+}
+.mobile-menu a:hover{color:var(--teal);background:var(--teal-dim)}
+
+/* ─── ANIMATIONS ─────────────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes scrollPulse{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ─── RESPONSIVE ─────────────────────────────────────── */
+@media(max-width:900px){
+  #hero{grid-template-columns:1fr;padding:100px 1.5rem 4rem}
+  .hero-right{padding-left:0;margin-top:2rem}
+  .nav-links,.nav-cta{display:none}
+  .nav-burger{display:flex}
+  .overview-grid,.rings-grid,.prod-layout,.video-layout,.pubs-layout,.analytics-layout,.growth-layout,.events-grid{grid-template-columns:1fr}
+  .periodic-grid{grid-template-columns:repeat(4,1fr)}
+  .video-cards{grid-template-columns:1fr 1fr}
+  .section-wrap{padding:4rem 1.5rem}
+  .analytics-layout{gap:2rem}
+  #radar-canvas{max-width:300px;height:300px}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor-dot" id="cdot"></div>
+<div class="cursor-ring" id="cring"></div>
+
+<!-- BACK TO TOP -->
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mmenu">
+  <a href="#overview" onclick="closeMobileMenu()">Overview</a>
+  <a href="#output" onclick="closeMobileMenu()">Output</a>
+  <a href="#video" onclick="closeMobileMenu()">Video</a>
+  <a href="#branding" onclick="closeMobileMenu()">Branding</a>
+  <a href="#events" onclick="closeMobileMenu()">Events</a>
+  <a href="#publications" onclick="closeMobileMenu()">Publications</a>
+  <a href="#analytics" onclick="closeMobileMenu()">Analytics</a>
+  <a href="#growth" onclick="closeMobileMenu()">Growth</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#hero">WTC <span>Shamshabad</span></a>
+  <ul class="nav-links">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#output">Output</a></li>
+    <li><a href="#video">Video</a></li>
+    <li><a href="#branding">Branding</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#analytics">Analytics</a></li>
+    <li><a href="#growth">Growth</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('finale').scrollIntoView({behavior:'smooth'})">View Summary</button>
+  <button class="nav-burger" id="burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO CANVAS -->
+<canvas id="hero-canvas"></canvas>
+
+<!-- ═══ HERO ═══════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Performance Period · March 2025 – March 2026</p>
+    <h1 class="hero-h1">
+      Key<br>Performance<br><em>Output</em>
+    </h1>
+    <p class="hero-desc">World Trade Center Shamshabad — a complete record of design, branding, communication, event management, and digital engagement across 12 months of high-volume creative delivery.</p>
+    <div class="hero-actions">
+      <a href="#output" class="btn-primary">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        Explore Report
+      </a>
+      <a href="#analytics" class="btn-ghost">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Analytics
+      </a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-kpi">
+      <div class="hero-kpi-num" style="color:var(--teal)" id="hkpi1">0</div>
+      <div class="hero-kpi-info">
+        <span class="hero-kpi-label">Total Creative Outputs</span>
+        <span class="hero-kpi-sub">Designs Delivered · All Categories</span>
+      </div>
+    </div>
+    <div class="hero-kpi">
+      <div class="hero-kpi-num" style="color:var(--amber)" id="hkpi2">0</div>
+      <div class="hero-kpi-info">
+        <span class="hero-kpi-label">Social Media & Knowledge Content</span>
+        <span class="hero-kpi-sub">Did You Know series, Monday Mantra, Tuesday Wisdom, Trade Terms posts</span>
+      </div>
+    </div>
+    <div class="hero-kpi">
+      <div class="hero-kpi-num" style="color:var(--rose)" id="hkpi3">0</div>
+      <div class="hero-kpi-info">
+        <span class="hero-kpi-label">TRUST Conference Designs</span>
+        <span class="hero-kpi-sub">Pre-event + Post-event Creatives</span> 
+      </div>
+    </div>
+    <div class="hero-kpi">
+      <div class="hero-kpi-num" style="color:var(--sky)" id="hkpi4">0</div>
+      <div class="hero-kpi-info">
+        <span class="hero-kpi-label">Institutional Branding Assets</span>
+        <span class="hero-kpi-sub">ID cards, certificates, letterheads, signage, banners and standees</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll to explore</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══ OVERVIEW ═══════════════════════════════════════ -->
+<section id="overview">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-tag">Section 01</div>
+      <h2 class="section-h">Overview of <em>Responsibilities</em></h2>
+      <p class="section-p">During March 2025–2026, contributions spanned design, communication, branding, event management, and digital engagement — ensuring high-volume output, brand consistency, and timely delivery.</p>
+    </div>
+    <div class="overview-grid reveal">
+      <div class="ov-card">
+        <span class="ov-num count-up" data-val="250" style="color:var(--amber)">0</span>
+        <div class="ov-title">Event Branding & Communication</div>
+        <div class="ov-desc">Posters, invitation designs, event materials and festival creatives</div>
+      </div>
+      <div class="ov-card">
+        <span class="ov-num count-up" data-val="70">0</span>
+        <div class="ov-title">Video Projects Completed</div>
+        <div class="ov-desc">Editing · Reels · Ceremonies · Year Recap</div>
+      </div>
+      <!-- <div class="ov-card">
+        <span class="ov-num count-up" data-val="250" style="color:var(--amber)">0</span>
+        <div class="ov-title">Event Branding & Communication</div>
+        <div class="ov-desc">Posters, invitation designs, event materials and festival creatives</div>
+      </div> -->
+      <div class="ov-card">
+        <span class="ov-num count-up" data-val="70" style="color:var(--rose)">0</span>
+        <div class="ov-title">Video Editing & Multimedia</div>
+        <div class="ov-desc">Groundbreaking ceremonies, annual videos, reels and digital storytelling</div>
+      </div>
+      <div class="ov-card">
+        <span class="ov-num count-up" data-val="26" style="color:var(--lime)">0</span>
+        <div class="ov-title">Vendor Coordination</div>
+        <div class="ov-desc">Print production, merchandise, timelines and quality control</div>
+      </div>
+      <div class="ov-card">
+        <span class="ov-num count-up" data-val="11" style="color:var(--sky)">0</span>
+        <div class="ov-title">Newsletter Editions</div>
+        <div class="ov-desc">Published Throughout Year</div>
+      </div>
+      
+      <div class="ov-card">
+        <span class="ov-num count-up" data-val="6" style="color:var(--teal)">0</span>
+        <div class="ov-title">Major Events Coordinated</div>
+        <div class="ov-desc">TRUST, Groundbreaking, GIT, Dublin, Quad Conference, London Tech Week</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══ CONTENT PRODUCTION ════════════════════════════ -->
+<section id="output" class="full-bleed rings-section">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-tag">Section 02 — Content Production</div>
+      <h2 class="section-h">Content Production &<br><em>Creative Output</em></h2>
+      <p class="section-p">Knowledge content series, social media posts, carousel graphics, infographic posters and article creatives — maintained consistent engagement across all platforms.</p>
+    </div>
+
+    <!-- CIRCULAR RINGS INFOGRAPHIC -->
+    <div class="rings-grid reveal">
+      <div class="ring-card">
+        <div class="ring-svg-wrap">
+          <svg width="140" height="140" viewBox="0 0 140 140">
+            <circle cx="70" cy="70" r="58" fill="none" stroke="var(--bg3)" stroke-width="10"/>
+            <circle cx="70" cy="70" r="58" fill="none" stroke="var(--teal)" stroke-width="10" stroke-linecap="round" stroke-dasharray="364.4" stroke-dashoffset="364.4" class="ring-prog" data-pct="90"/>
+          </svg>
+          <div class="ring-center">
+            <span class="ring-center-num count-up" data-val="65">0</span>
+            <span class="ring-center-unit">posts</span>
+          </div>
+        </div>
+        <div class="ring-label">Monday Mantra</div>
+        <div class="ring-sub">Series Posts</div>
+      </div>
+      <div class="ring-card">
+        <div class="ring-svg-wrap">
+          <svg width="140" height="140" viewBox="0 0 140 140">
+            <circle cx="70" cy="70" r="58" fill="none" stroke="var(--bg3)" stroke-width="10"/>
+            <circle cx="70" cy="70" r="58" fill="none" stroke="var(--amber)" stroke-width="10" stroke-linecap="round" stroke-dasharray="364.4" stroke-dashoffset="364.4" class="ring-prog" data-pct="90" style="stroke:var(--amber)"/>
+          </svg>
+          <div class="ring-center">
+            <span class="ring-center-num count-up" data-val="65">0</span>
+            <span class="ring-center-unit">posts</span>
+          </div>
+        </div>
+        <div class="ring-label">Tuesday Wisdom</div>
+        <div class="ring-sub">Series Posts</div>
+      </div>
+      <div class="ring-card">
+        <div class="ring-svg-wrap">
+          <svg width="140" height="140" viewBox="0 0 140 140">
+            <circle cx="70" cy="70" r="58" fill="none" stroke="var(--bg3)" stroke-width="10"/>
+            <circle cx="70" cy="70" r="58" fill="none" stroke="var(--rose)" stroke-width="10" stroke-linecap="round" stroke-dasharray="364.4" stroke-dashoffset="364.4" class="ring-prog" data-pct="64" style="stroke:var(--rose)"/>
+          </svg>
+          <div class="ring-center">
+            <span class="ring-center-num count-up" data-val="46">0</span>
+            <span class="ring-center-unit">posts</span>
+          </div>
+        </div>
+        <div class="ring-label">Trade Terms</div>
+        <div class="ring-sub">Series Posts</div>
+      </div>
+      <div class="ring-card">
+        <div class="ring-svg-wrap">
+          <svg width="140" height="140" viewBox="0 0 140 140">
+            <circle cx="70" cy="70" r="58" fill="none" stroke="var(--bg3)" stroke-width="10"/>
+            <circle cx="70" cy="70" r="58" fill="none" stroke="var(--sky)" stroke-width="10" stroke-linecap="round" stroke-dasharray="364.4" stroke-dashoffset="364.4" class="ring-prog" data-pct="49" style="stroke:var(--sky)"/>
+          </svg>
+          <div class="ring-center">
+            <span class="ring-center-num count-up" data-val="35">0</span>
+            <span class="ring-center-unit">posts</span>
+          </div>
+        </div>
+        <div class="ring-label">Carousel Posts</div>
+        <div class="ring-sub">Graphic Series</div>
+      </div>
+    </div>
+
+    <!-- PRODUCTION BARS -->
+    <div class="prod-layout reveal" style="margin-top:4rem">
+      <div class="prod-big-stat">
+        <span class="prod-big-num count-up" data-val="1600">0</span>
+        <span class="prod-big-label">Total Designs Delivered</span>
+        <p class="prod-big-desc">Complete creative output across all categories for the 12-month performance period — including social content, event materials, branding, publications and campaigns.</p>
+        <div class="prod-tags">
+          <span class="prod-tag">Design</span>
+          <span class="prod-tag">Branding</span>
+          <span class="prod-tag">Communication</span>
+          <span class="prod-tag">Events</span>
+          <span class="prod-tag">Multimedia</span>
+        </div>
+      </div>
+      <div class="prod-bars">
+        <div class="bar-row">
+          <div class="bar-header"><span class="bar-name">TRUST Conference Creatives</span><span class="bar-val count-up" data-val="250">0</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="100" style="background:var(--amber)"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-header"><span class="bar-name">Infographic Posters</span><span class="bar-val count-up" data-val="120">0</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="48" style="background:var(--teal)"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-header"><span class="bar-name">Event Posters</span><span class="bar-val count-up" data-val="80">0</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="32" style="background:var(--sky)"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-header"><span class="bar-name">Article Posters</span><span class="bar-val count-up" data-val="66">0</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="26" style="background:var(--rose)"></div></div>
+        </div>
+        
+        <div class="bar-row">
+          <div class="bar-header"><span class="bar-name">Festival Posters</span><span class="bar-val count-up" data-val="40">0</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="16" style="background:var(--lime)"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-header"><span class="bar-name">Important Day Posters</span><span class="bar-val count-up" data-val="40">0</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="16" style="background:var(--amber)"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-header"><span class="bar-name">Invitation Designs</span><span class="bar-val count-up" data-val="30">0</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="12" style="background:var(--teal)"></div></div>
+        </div>
+        
+        <div class="bar-row">
+          <div class="bar-header"><span class="bar-name">Additional Posters</span><span class="bar-val count-up" data-val="30">0</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="12" style="background:var(--rose)"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══ VIDEO ════════════════════════════════════════════ -->
+<section id="video" class="full-bleed video-section-bg">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-tag">Section 03 — Multimedia</div>
+      <h2 class="section-h">Video Editing &<br><em>Multimedia Production</em></h2>
+      <p class="section-p">Video content created for event documentation, digital engagement, and promotional communication — supporting storytelling across multiple platforms.</p>
+    </div>
+    <div class="video-layout reveal">
+      <canvas id="area-canvas"></canvas>
+      <div class="video-cards">
+        <div class="vc">
+          <span class="vc-num count-up" data-val="70">0</span>
+          <span class="vc-title">Total Projects</span>
+          <span class="vc-sub">All video deliverables across categories</span>
+        </div>
+        <div class="vc">
+          <span class="vc-num count-up" data-val="25" style="color:var(--amber)">0</span>
+          <span class="vc-title">Editing Projects</span>
+          <span class="vc-sub">Full post-production edits</span>
+        </div>
+        <div class="vc">
+          <span class="vc-num count-up" data-val="25" style="color:var(--rose)">0</span>
+          <span class="vc-title">Groundbreaking</span>
+          <span class="vc-sub">Ceremony documentation videos</span>
+        </div>
+        
+        <div class="vc">
+          <span class="vc-num count-up" data-val="12" style="color:var(--teal)">0</span>
+          <span class="vc-title">Shamshabad & Visakhapatnam Reels</span>
+          <span class="vc-sub">Short-form platform content</span>
+        </div>
+        <div class="vc">
+          <span class="vc-num count-up" data-val="8" style="color:var(--lime)">0</span>
+          <span class="vc-title">Festival Videos</span>
+          <span class="vc-sub">Cultural occasion coverage</span>
+        </div>
+        <div class="vc">
+          <span class="vc-num count-up" data-val="5" style="color:var(--sky)">0</span>
+          <span class="vc-title">Annual Videos</span>
+          <span class="vc-sub">Yearly highlights & summaries</span>
+        </div>
+        <!-- <div class="vc">
+          <span class="vc-num count-up" data-val="12" style="color:var(--teal)">0</span>
+          <span class="vc-title">Shamshabad Reels</span>
+          <span class="vc-sub">Short-form platform content</span>
+        </div> -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══ BRANDING ══════════════════════════════════════════ -->
+<section id="branding">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-tag">Section 04 — Institutional</div>
+      <h2 class="section-h">Institutional Branding<br>& <em>Design Assets</em></h2>
+      <p class="section-p">Official assets designed to support institutional branding and operational requirements — ensuring professional presentation across all communications.</p>
+    </div>
+    <!-- PERIODIC TABLE INFOGRAPHIC -->
+    <div class="periodic-grid reveal">
+      <div class="el"><span class="el-num">01</span><span class="el-val count-up" data-val="15">0</span><span class="el-sym">ID Cards</span></div>
+      <div class="el"><span class="el-num">02</span><span class="el-val count-up" data-val="15">0</span><span class="el-sym">Stamp Designs</span></div>
+      <div class="el"><span class="el-num">03</span><span class="el-val count-up" data-val="10">0</span><span class="el-sym">Certificate Designs</span></div>
+      <div class="el"><span class="el-num">04</span><span class="el-val count-up" data-val="10">0</span><span class="el-sym">Letterheads</span></div>
+      <div class="el"><span class="el-num">05</span><span class="el-val count-up" data-val="10">0</span><span class="el-sym">Invoice Designs</span></div>
+      <div class="el"><span class="el-num">06</span><span class="el-val count-up" data-val="10">0</span><span class="el-sym">Visiting Cards</span></div>
+      <div class="el"><span class="el-num">07</span><span class="el-val count-up" data-val="15">0</span><span class="el-sym">Name Tag Designs</span></div>
+      <div class="el"><span class="el-num">08</span><span class="el-val count-up" data-val="20">0</span><span class="el-sym">Signage Boards</span></div>
+      <div class="el"><span class="el-num">09</span><span class="el-val count-up" data-val="15">0</span><span class="el-sym">Banner Designs</span></div>
+      <div class="el"><span class="el-num">10</span><span class="el-val count-up" data-val="10">0</span><span class="el-sym">Standee Designs</span></div>
+      <div class="el"><span class="el-num">12</span><span class="el-val count-up" data-val="10">0</span><span class="el-sym">Map Designs</span></div>
+      <div class="el"><span class="el-num">11</span><span class="el-val count-up" data-val="2">0</span><span class="el-sym">Mic Branding</span></div>
+      
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══ PUBLICATIONS ══════════════════════════════════════ -->
+<section id="publications" class="full-bleed" style="background:var(--bg1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-tag">Sections 05 & 06</div>
+      <h2 class="section-h">Publications &<br><em>Specialized Campaigns</em></h2>
+    </div>
+    <div class="pubs-layout reveal">
+      <div>
+        <h3 style="font-family:var(--font-mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-bottom:1.5rem">Publications & Institutional</h3>
+        <div class="timeline">
+          <div class="tl-item"><span class="tl-count count-up" data-val="26" style="color:var(--sky)">0</span><div class="tl-info"><h4>WTC Center Presentations</h4><p>PPT decks for global WTC network</p></div></div>
+          <div class="tl-item"><span class="tl-count count-up" data-val="11" style="color:var(--rose)">0</span><div class="tl-info"><h4>Newsletter Editions</h4><p>Regular digital newsletter publications</p></div></div>
+          
+          <div class="tl-item"><span class="tl-count count-up" data-val="5">0</span><div class="tl-info"><h4>Trade Chronicles Books</h4><p>Research & trade knowledge publications</p></div></div>
+          <div class="tl-item"><span class="tl-count count-up" data-val="2" style="color:var(--amber)">0</span><div class="tl-info"><h4>Annual Report</h4><p>Year-end institutional performance report</p></div></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:var(--font-mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-bottom:1.5rem">Specialized Campaigns</h3>
+        <div class="campaigns-list">
+          <div class="camp"><span class="camp-name">Osaka Expo Poster Designs</span><span class="camp-num count-up" data-val="15">0</span></div>
+          <div class="camp"><span class="camp-name">Call for Authors Campaign</span><span class="camp-num count-up" data-val="10">0</span></div>
+          
+          <div class="camp"><span class="camp-name">SelectUSA Investment Summit 2026</span><span class="camp-num count-up" data-val="5">0</span></div>
+         
+          <div class="camp"><span class="camp-name">Global Industry Paris</span><span class="camp-num count-up" data-val="5">0</span></div>
+          <div class="camp"><span class="camp-name">TITAS 2025 + TILOG 2025</span><span class="camp-num count-up" data-val="5">0</span></div>
+          <div class="camp"><span class="camp-name">WTCA Global Business Forum</span><span class="camp-num count-up" data-val="3">0</span></div>
+          <div class="camp"><span class="camp-name">Call for Volunteers Campaign</span><span class="camp-num count-up" data-val="3">0</span></div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══ EVENTS ════════════════════════════════════════════ -->
+<section id="events">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-tag">Sections 09 & 10</div>
+      <h2 class="section-h"><em>Event</em> Contributions</h2>
+    </div>
+    <div class="events-grid reveal">
+      <div class="ev" style="--ev-color:var(--teal)">
+        <div class="ev::after" style="background:var(--teal)"></div>
+        <span class="ev-badge" style="border-color:var(--teal);color:var(--teal);background:var(--teal-dim)">Major Conference</span>
+        <h3>TRUST Conference</h3>
+        <ul>
+          <li>250+ total designs (pre & post-event)</li>
+          <li>Brochures, standees, backdrops & speaker creatives</li>
+          <li>Print & digital creative workflow management</li>
+          <li>Vendor coordination for printing & production</li>
+          <li>On-ground logistics & documentation support</li>
+        </ul>
+      </div>
+      <div class="ev">
+        <span class="ev-badge" style="border-color:var(--amber);color:var(--amber);background:rgba(255,179,71,.1)">Infrastructure</span>
+        <h3>Groundbreaking – WTC Visakhapatnam</h3>
+        <ul>
+          <li>On-site travel & event coordination</li>
+          <li>30+ invitation designs & materials</li>
+          <li>30+ event videos produced</li>
+          <li>Photography & post-event communication</li>
+        </ul>
+      </div>
+      <div class="ev">
+        <span class="ev-badge" style="border-color:var(--rose);color:var(--rose);background:rgba(255,94,125,.1)">International</span>
+        <h3>Mentor–Mentee – WTC Dublin</h3>
+        <ul>
+          <li>One-on-one with Mr. Grant Ferris</li>
+          <li>Member engagement & B2B matchmaking</li>
+          <li>Proposed joint virtual event</li>
+          <li>Learnings submitted to Director Vamsi</li>
+        </ul>
+      </div>
+      <div class="ev">
+        <span class="ev-badge" style="border-color:var(--sky);color:var(--sky);background:rgba(94,184,255,.1)">Tech Event</span>
+        <h3>GIT Hyderabad Event</h3>
+        <ul>
+          <li>Venue setup coordination & logistics</li>
+          <li>10+ promotional creatives designed</li>
+          <li>Operational problem-solving support</li>
+          <li>Post-event social media materials</li>
+        </ul>
+      </div>
+      <div class="ev">
+        <span class="ev-badge" style="border-color:var(--lime);color:var(--lime);background:rgba(186,255,94,.1)">Conference</span>
+        <h3>Quad Conference Meeting</h3>
+        <ul>
+          <li>Conference preparation & planning support</li>
+          <li>Promotional creatives designed</li>
+          <li>Presentation materials & technical setup</li>
+        </ul>
+      </div>
+      <div class="ev">
+        <span class="ev-badge" style="border-color:var(--teal);color:var(--teal);background:var(--teal-dim)">Info Sessions</span>
+        <h3>TBDC & London Tech Week</h3>
+        <ul>
+          <li>10+ promotional creatives for TBDC</li>
+          <li>15+ promotional designs for London Tech</li>
+          <li>Managed PowerPoint presentations</li>
+          <li>Coordinated IT, security & facility teams</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══ ANALYTICS RADAR ════════════════════════════════════ -->
+<section id="analytics" class="full-bleed" style="background:var(--bg1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-tag">Section 11 — Analytics</div>
+      <h2 class="section-h">Performance<br><em>Metrics</em> · 2025–26</h2>
+    </div>
+    <div class="analytics-layout">
+      <canvas id="radar-canvas" class="reveal-left"></canvas>
+      <div class="analytics-stats reveal-right">
+        <div class="astat">
+          <div class="astat-info">
+            <span class="astat-label">Knowledge Posts</span>
+            <span class="astat-sub">Did You Know + Monday + Tuesday + Trade Terms</span>
+            <div class="astat-track"><div class="astat-fill" data-w="90" style="background:var(--teal)"></div></div>
+          </div>
+          <span class="astat-num count-up" data-val="176">0</span>
+        </div>
+        <div class="astat">
+          <div class="astat-info">
+            <span class="astat-label">TRUST Creatives</span>
+            <span class="astat-sub">Pre-event + Post-event designs</span>
+            <div class="astat-track"><div class="astat-fill" data-w="100" style="background:var(--amber)"></div></div>
+          </div>
+          <span class="astat-num count-up" data-val="250" style="color:var(--amber)">0</span>
+        </div>
+        <div class="astat">
+          <div class="astat-info">
+            <span class="astat-label">Infographics & Articles</span>
+            <span class="astat-sub">Posters + Carousel + Article creatives</span>
+            <div class="astat-track"><div class="astat-fill" data-w="74" style="background:var(--rose)"></div></div>
+          </div>
+          <span class="astat-num count-up" data-val="186" style="color:var(--rose)">0</span>
+        </div>
+        <div class="astat">
+          <div class="astat-info">
+            <span class="astat-label">Event & Festival</span>
+            <span class="astat-sub">Event + Festival + Important Day + Invitations</span>
+            <div class="astat-track"><div class="astat-fill" data-w="76" style="background:var(--sky)"></div></div>
+          </div>
+          <span class="astat-num count-up" data-val="190" style="color:var(--sky)">0</span>
+        </div>
+        <div class="astat">
+          <div class="astat-info">
+            <span class="astat-label">Branding Assets</span>
+            <span class="astat-sub">ID, Stamps, Certificates, Banners, Signage…</span>
+            <div class="astat-track"><div class="astat-fill" data-w="61" style="background:var(--lime)"></div></div>
+          </div>
+          <span class="astat-num count-up" data-val="152" style="color:var(--lime)">0</span>
+        </div>
+        <div class="astat">
+          <div class="astat-info">
+            <span class="astat-label">Publications & Campaigns</span>
+            <span class="astat-sub">Books, Newsletters, PPTs, Campaigns…</span>
+            <div class="astat-track"><div class="astat-fill" data-w="100" style="background:var(--rose)"></div></div>
+          </div>
+          <span class="astat-num count-up" data-val="646" style="color:var(--rose)">0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══ GROWTH ════════════════════════════════════════════ -->
+<section id="growth" class="full-bleed growth-section-bg">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-tag">Sections 12 & 13</div>
+      <h2 class="section-h">Professional Growth<br>& <em>Overall Contribution</em></h2>
+    </div>
+    <div class="growth-layout">
+      <div class="reveal-left">
+        <div class="growth-quote">
+          <p>"My role evolved from primarily supporting design tasks to contributing across multiple dimensions of organizational communication and event execution. Through consistent effort and dedication, I ensured timely delivery of high-quality creative outputs while supporting multiple organizational initiatives simultaneously."</p>
+        </div>
+        <div class="cap-pills">
+          <span class="cap-pill">Creative Communication</span>
+          <span class="cap-pill">Event Coordination</span>
+          <span class="cap-pill">Vendor Management</span>
+          <span class="cap-pill">Time Management</span>
+          <span class="cap-pill">Brand Consistency</span>
+          <span class="cap-pill">Multimedia Production</span>
+        </div>
+      </div>
+      <ul class="contrib-list reveal-right">
+        <li>Institutional branding and communication</li>
+        <li>Event promotion and documentation</li>
+        <li>International collaboration initiatives</li>
+        <li>Knowledge sharing through digital content</li>
+        <li>Operational support for events and logistics</li>
+        <li>Managing high-volume creative production</li>
+        <li>Supporting large-scale international events</li>
+        <li>Coordinating with vendors and production teams</li>
+        <li>Contributing to institutional branding initiatives</li>
+        <li>Handling on-ground event operations and logistics</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══ FINALE ════════════════════════════════════════════ -->
+<section id="finale">
+  <canvas id="finale-canvas"></canvas>
+  <div class="finale-content">
+    <span class="finale-pre">Total Creative Outputs · March 2025 – March 2026</span>
+    <span class="finale-num" id="finale-num">0</span>
+    <span class="finale-sub">Designs Delivered · WTC Shamshabad</span>
+    <p class="finale-quote">"Through consistent effort and dedication, high-quality creative outputs were delivered while supporting multiple organizational initiatives simultaneously."</p>
+    <div class="finale-tags">
+      <span class="finale-tag">Design</span>
+      <span class="finale-tag">Branding</span>
+      <span class="finale-tag">Communication</span>
+      <span class="finale-tag">Events</span>
+      <span class="finale-tag">Multimedia</span>
+      <span class="finale-tag">WTC Shamshabad</span>
+    </div>
+    <div style="margin-top:3rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="#hero" class="btn-primary">Back to Top ↑</a>
+      <a href="https://docs.google.com/presentation/d/1E7YeKH2010GxhHidNKdZ2Iz_CJBXn9pH/edit?usp=drivesdk&ouid=103250227871793358707&rtpof=true&sd=true" class="btn-ghost" target="_blank">View Full Report</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">WTC <span>Shamshabad</span></div>
+    <div class="footer-text">© 2025–2026 · Key Performance Output Report · Design · Branding · Communication · Events</div>
+    <div class="footer-text">Shamshabad · India</div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<script>
+/* ─── CURSOR ─────────────────────────────────────────── */
+const cdot=document.getElementById('cdot'),cring=document.getElementById('cring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cdot.style.left=mx+'px';cdot.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;cring.style.left=rx+'px';cring.style.top=ry+'px';requestAnimationFrame(loop)})();
+
+/* ─── BACK TO TOP ────────────────────────────────────── */
+const btt=document.getElementById('btt');
+window.addEventListener('scroll',()=>{btt.classList.toggle('show',window.scrollY>400)});
+
+/* ─── MOBILE MENU ────────────────────────────────────── */
+const burger=document.getElementById('burger'),mmenu=document.getElementById('mmenu');
+burger.addEventListener('click',()=>{
+  mmenu.classList.toggle('open');
+  const spans=burger.querySelectorAll('span');
+  if(mmenu.classList.contains('open')){
+    spans[0].style.transform='rotate(45deg) translate(4px,4px)';
+    spans[1].style.opacity='0';
+    spans[2].style.transform='rotate(-45deg) translate(4px,-4px)';
+  } else {
+    spans.forEach(s=>{s.style.transform='';s.style.opacity=''});
+  }
+});
+function closeMobileMenu(){mmenu.classList.remove('open');burger.querySelectorAll('span').forEach(s=>{s.style.transform='';s.style.opacity=''})}
+
+/* ─── NAV ACTIVE LINK ────────────────────────────────── */
+const sections=document.querySelectorAll('section[id],div[id]');
+const navLinks=document.querySelectorAll('.nav-links a');
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      navLinks.forEach(a=>{a.classList.remove('active');if(a.getAttribute('href')==='#'+e.target.id)a.classList.add('active')});
+    }
+  });
+},{threshold:.4});
+sections.forEach(s=>io.observe(s));
+
+/* ─── REVEAL ─────────────────────────────────────────── */
+const ro=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>ro.observe(el));
+
+/* ─── COUNT UP ────────────────────────────────────────── */
+function countUp(el,target,dur=1600){
+  const start=performance.now();
+  (function u(now){
+    const p=Math.min((now-start)/dur,1),e=1-Math.pow(1-p,3);
+    const val=Math.floor(e*target);
+    el.textContent=val+(p>=1&&target>=5?'+':'');
+    if(p<1)requestAnimationFrame(u);
+    else el.textContent=target+(target>=5?'+':'');
+  })(start);
+}
+const cuo=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      countUp(e.target,parseInt(e.target.dataset.val));
+      cuo.unobserve(e.target);
+    }
+  });
+},{threshold:.4});
+document.querySelectorAll('.count-up').forEach(el=>cuo.observe(el));
+
+/* ─── HERO KPI COUNTERS ──────────────────────────────── */
+setTimeout(()=>{
+  countUp(document.getElementById('hkpi1'),1600,2000);
+  countUp(document.getElementById('hkpi2'),450,1600);
+  countUp(document.getElementById('hkpi3'),250,1200);
+  countUp(document.getElementById('hkpi4'),152,900);
+},400);
+
+/* ─── FINALE COUNTER ─────────────────────────────────── */
+const fno=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){countUp(e.target,1600,2200);fno.unobserve(e.target)}
+  });
+},{threshold:.2});
+fno.observe(document.getElementById('finale-num'));
+
+/* ─── BAR FILLS ──────────────────────────────────────── */
+const baro=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){e.target.style.width=e.target.dataset.w+'%';baro.unobserve(e.target)}
+  });
+},{threshold:.2});
+document.querySelectorAll('.bar-fill,.astat-fill').forEach(el=>baro.observe(el));
+
+/* ─── RING PROGRESS ──────────────────────────────────── */
+const ringO=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const pct=parseFloat(e.target.dataset.pct)/100;
+      const circ=364.4;
+      e.target.style.transition='stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1)';
+      e.target.style.strokeDashoffset=circ*(1-pct);
+      ringO.unobserve(e.target);
+    }
+  });
+},{threshold:.3});
+document.querySelectorAll('.ring-prog').forEach(el=>ringO.observe(el));
+
+/* ─── HERO CANVAS — Particle Field ──────────────────── */
+const hcv=document.getElementById('hero-canvas'),hctx=hcv.getContext('2d');
+function resizeHC(){hcv.width=window.innerWidth;hcv.height=window.innerHeight}
+resizeHC();window.addEventListener('resize',resizeHC);
+const pts=Array.from({length:180},()=>({
+  x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,
+  z:Math.random()*800+100,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.12,vz:Math.random()*.4+.1,
+  big:Math.random()>.9
+}));
+let hmx=window.innerWidth/2,hmy=window.innerHeight/2;
+document.addEventListener('mousemove',e=>{hmx=e.clientX;hmy=e.clientY});
+(function dh(){
+  hctx.clearRect(0,0,hcv.width,hcv.height);
+  hctx.fillStyle='rgba(7,8,12,.04)';hctx.fillRect(0,0,hcv.width,hcv.height);
+  const fov=700,cx=hcv.width/2,cy=hcv.height/2;
+  pts.forEach(p=>{
+    p.z-=p.vz;if(p.z<=0)p.z=900;
+    p.x+=p.vx+(hmx-cx)*.0005;p.y+=p.vy+(hmy-cy)*.0002;
+    if(p.x<0)p.x=hcv.width;if(p.x>hcv.width)p.x=0;
+    if(p.y<0)p.y=hcv.height;if(p.y>hcv.height)p.y=0;
+    const sc=fov/(fov+p.z);
+    const sx=(p.x-cx)*sc+cx,sy=(p.y-cy)*sc+cy;
+    const a=Math.max(0,(1-p.z/900)*.7);
+    if(p.big){
+      const g=hctx.createRadialGradient(sx,sy,0,sx,sy,8);
+      g.addColorStop(0,`rgba(11,255,212,${a*.5})`);g.addColorStop(1,'transparent');
+      hctx.fillStyle=g;hctx.beginPath();hctx.arc(sx,sy,8,0,Math.PI*2);hctx.fill();
+    }
+    hctx.beginPath();hctx.arc(sx,sy,p.big?2:1,0,Math.PI*2);
+    hctx.fillStyle=`rgba(11,255,212,${a})`;hctx.fill();
+  });
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+    const sc1=fov/(fov+pts[i].z),sc2=fov/(fov+pts[j].z);
+    const x1=(pts[i].x-cx)*sc1+cx,y1=(pts[i].y-cy)*sc1+cy;
+    const x2=(pts[j].x-cx)*sc2+cx,y2=(pts[j].y-cy)*sc2+cy;
+    const d=Math.hypot(x2-x1,y2-y1);
+    if(d<70){hctx.strokeStyle=`rgba(11,255,212,${(1-d/70)*.12})`;hctx.lineWidth=.4;hctx.beginPath();hctx.moveTo(x1,y1);hctx.lineTo(x2,y2);hctx.stroke()}
+  }
+  requestAnimationFrame(dh);
+})();
+
+/* ─── AREA CANVAS ─────────────────────────────────────── */
+const acv=document.getElementById('area-canvas'),actx=acv.getContext('2d');
+function resizeAC(){acv.width=acv.offsetWidth*window.devicePixelRatio;acv.height=260*window.devicePixelRatio;actx.scale(window.devicePixelRatio,window.devicePixelRatio)}
+resizeAC();window.addEventListener('resize',resizeAC);
+let at=0;
+const aW=()=>acv.offsetWidth,aH=260;
+const waveData=[
+  {label:'Total Projects',vals:[0,8,18,30,42,55,65,70],col:'rgba(11,255,212,.6)'},
+  {label:'Editing',vals:[0,4,10,18,24,28,30,35],col:'rgba(255,179,71,.4)'},
+  {label:'Groundbreaking',vals:[0,2,6,12,18,22,25,30],col:'rgba(255,94,125,.3)'},
+];
+(function da(){
+  actx.clearRect(0,0,aW(),aH);
+  const cols=waveData[0].vals.length;
+  const stepX=aW()/(cols-1);
+  const maxV=70;
+  waveData.forEach(wd=>{
+    const pts2=wd.vals.map((v,i)=>({x:i*stepX,y:aH-20-(v/maxV)*(aH-50)+Math.sin(at*2+i)*(v>0?4:0)}));
+    actx.beginPath();actx.moveTo(pts2[0].x,pts2[0].y);
+    for(let i=1;i<pts2.length;i++){
+      const cpx=(pts2[i-1].x+pts2[i].x)/2;
+      actx.bezierCurveTo(cpx,pts2[i-1].y,cpx,pts2[i].y,pts2[i].x,pts2[i].y);
+    }
+    actx.lineTo(pts2[pts2.length-1].x,aH);actx.lineTo(pts2[0].x,aH);actx.closePath();
+    actx.fillStyle=wd.col;actx.fill();
+    actx.beginPath();actx.moveTo(pts2[0].x,pts2[0].y);
+    for(let i=1;i<pts2.length;i++){
+      const cpx=(pts2[i-1].x+pts2[i].x)/2;
+      actx.bezierCurveTo(cpx,pts2[i-1].y,cpx,pts2[i].y,pts2[i].x,pts2[i].y);
+    }
+    actx.strokeStyle=wd.col.replace(/[\d.]+\)$/,'1)');actx.lineWidth=2;actx.stroke();
+    pts2.forEach(pt=>{actx.beginPath();actx.arc(pt.x,pt.y,3,0,Math.PI*2);actx.fillStyle=wd.col.replace(/[\d.]+\)$/,'1)');actx.fill()});
+  });
+  // X labels
+  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug'];
+  actx.fillStyle='rgba(90,98,117,.8)';actx.font='9px "Space Mono",monospace';actx.textAlign='center';
+  months.forEach((m,i)=>actx.fillText(m,i*stepX,aH-4));
+  at+=.015;requestAnimationFrame(da);
+})();
+
+/* ─── RADAR CANVAS ────────────────────────────────────── */
+const rcv=document.getElementById('radar-canvas'),rctx=rcv.getContext('2d');
+function resizeRC(){const s=rcv.offsetWidth;rcv.width=s*window.devicePixelRatio;rcv.height=s*window.devicePixelRatio;rctx.scale(window.devicePixelRatio,window.devicePixelRatio)}
+resizeRC();window.addEventListener('resize',resizeRC);
+const radarData=[
+  {label:'Knowledge Posts',val:.9,col:'#0BFFD4'},
+  {label:'TRUST Creatives',val:1,col:'#FFB347'},
+  {label:'Infographics',val:.74,col:'#FF5E7D'},
+  {label:'Event Design',val:.76,col:'#5EB8FF'},
+  {label:'Branding',val:.61,col:'#BAFF5E'},
+  {label:'Publications',val:.85,col:'#0BFFD4'},
+];
+let rangle=0;
+(function dr(){
+  const W=rcv.offsetWidth,H=rcv.offsetWidth;
+  rctx.clearRect(0,0,W,H);
+  const cx=W/2,cy=H/2,R=Math.min(W,H)*.38;
+  const N=radarData.length;
+  // grid rings
+  [.2,.4,.6,.8,1].forEach(r=>{
+    rctx.beginPath();
+    radarData.forEach((_,i)=>{
+      const a=(i/N)*Math.PI*2-Math.PI/2;
+      const x=cx+Math.cos(a)*R*r,y=cy+Math.sin(a)*R*r;
+      i===0?rctx.moveTo(x,y):rctx.lineTo(x,y);
+    });
+    rctx.closePath();rctx.strokeStyle='rgba(255,255,255,.07)';rctx.lineWidth=1;rctx.stroke();
+  });
+  // axes
+  radarData.forEach((_,i)=>{
+    const a=(i/N)*Math.PI*2-Math.PI/2;
+    rctx.beginPath();rctx.moveTo(cx,cy);rctx.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);
+    rctx.strokeStyle='rgba(255,255,255,.08)';rctx.lineWidth=1;rctx.stroke();
+  });
+  // animated data
+  rctx.beginPath();
+  radarData.forEach((d,i)=>{
+    const a=(i/N)*Math.PI*2-Math.PI/2+rangle*.02;
+    const r=R*d.val*(1+Math.sin(rangle+i)*.04);
+    const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;
+    i===0?rctx.moveTo(x,y):rctx.lineTo(x,y);
+  });
+  rctx.closePath();
+  const g=rctx.createRadialGradient(cx,cy,0,cx,cy,R);
+  g.addColorStop(0,'rgba(11,255,212,.35)');g.addColorStop(1,'rgba(11,255,212,.05)');
+  rctx.fillStyle=g;rctx.fill();
+  rctx.strokeStyle='rgba(11,255,212,.7)';rctx.lineWidth=2;rctx.stroke();
+  // dots + labels
+  radarData.forEach((d,i)=>{
+    const a=(i/N)*Math.PI*2-Math.PI/2+rangle*.02;
+    const r=R*d.val*(1+Math.sin(rangle+i)*.04);
+    const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;
+    rctx.beginPath();rctx.arc(x,y,4,0,Math.PI*2);rctx.fillStyle=d.col;rctx.fill();
+    const lx=cx+Math.cos((i/N)*Math.PI*2-Math.PI/2)*(R+22);
+    const ly=cy+Math.sin((i/N)*Math.PI*2-Math.PI/2)*(R+22);
+    rctx.fillStyle='rgba(140,147,168,.8)';rctx.font=`700 9px "Space Mono",monospace`;rctx.textAlign='center';rctx.textBaseline='middle';
+    rctx.fillText(d.label.split(' ')[0],lx,ly);
+  });
+  rangle+=.012;requestAnimationFrame(dr);
+})();
+
+/* ─── FINALE CANVAS ───────────────────────────────────── */
+const fcv=document.getElementById('finale-canvas'),fctx=fcv.getContext('2d');
+function resizeFC(){fcv.width=fcv.offsetWidth||window.innerWidth;fcv.height=fcv.offsetHeight||600}
+resizeFC();window.addEventListener('resize',resizeFC);
+const fps2=Array.from({length:120},()=>({
+  x:Math.random()*1800,y:Math.random()*900,
+  vx:(Math.random()-.5)*.4,vy:-(Math.random()*.5+.1),
+  r:Math.random()*2+.3,a:Math.random()*.4+.1,
+  col:[`rgba(11,255,212,`,`rgba(255,179,71,`,`rgba(255,94,125,`][Math.floor(Math.random()*3)]
+}));
+(function df(){
+  if(!fcv.width||!fcv.height){requestAnimationFrame(df);return}
+  fctx.clearRect(0,0,fcv.width,fcv.height);
+  fps2.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.y<0){p.y=fcv.height;p.x=Math.random()*fcv.width}
+    if(p.x<0||p.x>fcv.width)p.vx*=-1;
+    fctx.beginPath();fctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    fctx.fillStyle=`${p.col}${p.a})`;fctx.fill();
+  });
+  requestAnimationFrame(df);
+})();
+</script>
+</body>
+</html>
